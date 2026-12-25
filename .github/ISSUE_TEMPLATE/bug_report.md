@@ -26,7 +26,7 @@ If applicable, add screenshots to help explain your problem.
 **Environment (please complete the following information):**
  - OS: [e.g. Windows 11, macOS, Ubuntu]
  - Python/Environment Version: [e.g. Python 3.10]
- - Version: [e.g. 4.0.0]
+ - Version: [e.g. 0.1.0]
 
 **Additional context**
 Add any other context about the problem here.
