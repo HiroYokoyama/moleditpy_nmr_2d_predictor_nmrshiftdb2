@@ -1,0 +1,42 @@
+{
+  "attribution": "Contains information from nmrshiftdb2 (www.nmrshiftdb.org), which is made available here under the nmrshiftdb2 Database License.",
+  "audit": {
+    "accepted_solvent:Any solvent": 4677,
+    "accepted_spectra": 4677,
+    "records": 58187,
+    "rejected_assignments": 1,
+    "rejected_calculated_spectra": 8268,
+    "rejected_chemistry": 8733,
+    "rejected_parse": 158,
+    "rejected_temperature": 42190,
+    "reversed_cis_trans_assignments": 10
+  },
+  "conditions": "all solvents pooled, including unreported and mixed ones; reported 273-323 K or unreported temperature; local keys only",
+  "connectivity_groups": 3320,
+  "data_license": "nmrshiftdb2 Database License",
+  "data_license_url": "https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt",
+  "database_rights": "Database rights retained by the nmrshiftdb2 contributors.",
+  "encoder": "moleditpy-rdkit-stereo-fragment-v4",
+  "entries": 10745,
+  "index_sha256": "90d3656cf2ef61bd8762ad7dc25aa18e5daaa1692d539d7de2794e46094ebffe",
+  "minimum_independent_molecules": 3,
+  "rdkit_version": "2026.03.6",
+  "source_sha256": "0e86688360e23c88ccf0eb82a1251315fa57ec6f5b376dc8886f3311793a0afe",
+  "source_url": "https://downloads.sourceforge.net/project/nmrshiftdb2/data/nmrshiftdb2withsignals.sd",
+  "validation": {
+    "13C": {
+      "coverage": 0.5522366522366522,
+      "mae_ppm": 2.0688326548210085,
+      "median_ae_ppm": 0.9789999999999992,
+      "predicted": 3827,
+      "targets": 6930
+    },
+    "1H": {
+      "coverage": 0.5929133858267717,
+      "mae_ppm": 0.19044901062416997,
+      "median_ae_ppm": 0.09474999999999945,
+      "predicted": 753,
+      "targets": 1270
+    }
+  }
+}

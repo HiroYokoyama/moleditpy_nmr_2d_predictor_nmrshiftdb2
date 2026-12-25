@@ -1,0 +1,19 @@
+{
+  "source": "nmr_2d_predictor_nmrshiftdb2/__init__.py",
+  "title": "NMR 2D Predictor (nmrshiftdb2)",
+  "package": "nmr_2d_predictor_nmrshiftdb2",
+  "archive": "nmr_2d_predictor_nmrshiftdb2_{version}.zip",
+  "assets": [
+    "nmr_2d_predictor_nmrshiftdb2_{version}.zip"
+  ],
+  "include": [
+    "README.md",
+    "LICENSE",
+    "LICENSING.md",
+    "scripts/build_reference.py"
+  ],
+  "exclude": [
+    "*/__pycache__/*",
+    "*/.git/*"
+  ]
+}
