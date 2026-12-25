@@ -7,4 +7,3 @@ htmlcov/
 
 nmr_2d_predictor_nmrshiftdb2_*.zip
 .ruff_cache/
-data-source/*.sd

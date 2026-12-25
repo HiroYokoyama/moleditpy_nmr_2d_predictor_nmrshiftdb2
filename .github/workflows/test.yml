@@ -34,7 +34,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pytest rdkit
+        pip install pytest rdkit numpy matplotlib PySide6-Essentials==6.11.2
 
     - name: Clone main app (real-context integration tests)
       shell: bash

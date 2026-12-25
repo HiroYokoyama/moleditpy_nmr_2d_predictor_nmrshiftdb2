@@ -197,6 +197,8 @@ class ResultDialog(QDialog):
     def _show_summary(self):
         unplaced = sum(not self._placed(p) for p in self.peaks)
         text = f"{len(self.peaks)} correlations. {LEGENDS[self.experiment.currentText()]}"
+        if any(self._placed(p) and p["pooled"] for p in self.peaks):
+            text += " Dashed: a shift estimated from all solvents."
         if unplaced:
             text += f" {unplaced} without a reference shift are listed in the table only."
         self.status.setText(text)

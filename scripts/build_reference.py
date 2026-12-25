@@ -299,10 +299,10 @@ def validate(observations):
 
 def checked_digest(source):
     if not source.is_file():
-        raise ValueError("Source SDF is missing. Run git lfs pull in the repository or pass --source.")
+        raise ValueError(f"Source SDF is missing. Download {SOURCE_URL} and pass it with --source.")
     content = source.read_bytes()
     if content.startswith(b"version https://git-lfs.github.com/spec/v1"):
-        raise ValueError("Source is a Git LFS pointer. Run git lfs pull --include=data-source/nmrshiftdb2withsignals.sd.")
+        raise ValueError("Source is a Git LFS pointer, not the SDF. Run git lfs pull in its repository.")
     digest = hashlib.sha256(content).hexdigest()
     del content
     if digest != SOURCE_SHA256:
@@ -335,7 +335,7 @@ def build(source, output, workers=1):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT / "data-source/nmrshiftdb2withsignals.sd")
+    parser.add_argument("--source", type=Path, required=True, help="the SDF from SOURCE_URL")
     parser.add_argument("--output", type=Path, default=PACKAGE / "data")
     parser.add_argument("--workers", type=int, default=1, help="parallel processes")
     parser.add_argument("--pooled", action="store_true",

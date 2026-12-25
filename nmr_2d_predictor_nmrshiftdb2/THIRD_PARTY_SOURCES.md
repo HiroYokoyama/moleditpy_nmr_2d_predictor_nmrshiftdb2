@@ -18,25 +18,26 @@ configuration and E/Z bond descriptors. Enantiomers share references in the
 supported achiral solvents; unspecified stereo remains separate.
 `data/provenance.json` records filtering, aggregation and held-out validation.
 The full machine-readable derivative index and its transformation source are
-provided. The pinned full SDF is also stored in `data-source/` through Git LFS. It is not needed at runtime.
+provided. The SDF is not stored here and is not needed at runtime.
 
 ## Rebuild
 
-From a repository checkout:
+Download the SDF above, then:
 
 ```sh
-git lfs pull --include="data-source/nmrshiftdb2withsignals.sd"
-python scripts/build_reference.py
+python scripts/build_reference.py --source /path/to/nmrshiftdb2withsignals.sd --workers 5
+python scripts/build_reference.py --source /path/to/nmrshiftdb2withsignals.sd --workers 5 --pooled
 ```
 
-Inside an extracted plugin package, supply a local SDF using `--source /path/to/source.sd`. A source checksum
+The first command writes the solvent-specific index, the second the all-solvent
+fallback. A source checksum
 mismatch is rejected; a changed export requires an explicit data review and a
 new provenance record. The builder imports only the backend module, without Qt.
 
 ## Separate terms
 
 The derivative index remains under the nmrshiftdb2 Database License. Attribution
-is displayed in the result window, saved plots, and CSV export. Preserve it when
+is displayed in the result window, saved plots and CSV export. Preserve it when
 publicly using outputs. The transformation source and derivative index are
 available for alteration. The functional plugin remains GPLv3, satisfying the
 data license's section 4.5 requirement for an OSI-approved software license.

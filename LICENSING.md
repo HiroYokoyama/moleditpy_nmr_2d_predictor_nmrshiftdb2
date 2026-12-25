@@ -14,10 +14,10 @@ source or binaries, and provide corresponding source as required by GPLv3.
 
 ## Reference database
 
-The source snapshot in `data-source/` and the machine-readable derivative index
-`nmr_predicator_nmrshiftdb2/data/reference.json.gz` are licensed under the
+The machine-readable derivative indexes `reference.json.gz` and
+`reference_pooled.json.gz` in `nmr_2d_predictor_nmrshiftdb2/data/` are licensed under the
 **nmrshiftdb2 Database License**, separately from the software. The unmodified full
-text accompanies both data locations as `DATABASE-LICENSE.txt`. Copyright and
+text accompanies them as `DATABASE-LICENSE.txt`. Copyright and
 database rights remain with the nmrshiftdb2 contributors.
 
 Contains information from nmrshiftdb2 (www.nmrshiftdb.org), which is made available
@@ -27,12 +27,12 @@ License URI: https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datal
 
 The index embeds its data-license URI, attribution and rights notice. Its source
 export and SHA-256, filtering conditions and validation are recorded in
-[provenance.json](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2/blob/v4.0.3/nmr_predicator_nmrshiftdb2/data/provenance.json) and
-[THIRD_PARTY_SOURCES.md](https://github.com/HiroYokoyama/moleditpy_nmr_predicator_nmrshiftdb2/blob/v4.0.3/nmr_predicator_nmrshiftdb2/THIRD_PARTY_SOURCES.md). The complete transformation
+[provenance.json](nmr_2d_predictor_nmrshiftdb2/data/provenance.json) and
+[THIRD_PARTY_SOURCES.md](nmr_2d_predictor_nmrshiftdb2/THIRD_PARTY_SOURCES.md). The complete transformation
 source is included as `database.py` and `scripts/build_reference.py`; the complete
 derivative index is included in the runtime ZIP in a machine-readable format.
-The original SDF is available from the repository through Git LFS and is not a
-runtime download or dependency.
+The original SDF is available from its official source and is not a runtime
+download or dependency.
 
 The data license requires retained notices, attribution for publicly used outputs,
 share-alike treatment of derivative databases, and access to the derivative data
@@ -42,8 +42,7 @@ software license does not replace the separate database license.
 
 The result window links to the data license. About, exported CSV, saved plots and
 the bundled notices identify the data source and applicable data license. Keep
-appropriate attribution associated with publicly used outputs. The display of
-reference ranges is not a grant of rights in third-party content.
+appropriate attribution associated with publicly used outputs. 
 
 ## Separately installed dependencies
 
