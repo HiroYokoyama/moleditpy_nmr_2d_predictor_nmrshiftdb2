@@ -62,10 +62,27 @@ def test_click_selects_the_row_and_marks_both_nuclei_in_3d(shown):
     assert {n.split("_")[1] for n in names} == {"f2", "f1", "line"}
     assert all(call.kwargs["reset_camera"] is False
                for call in context.plotter.add_mesh.call_args_list)
+    labels = context.plotter.add_point_labels.call_args
+    assert any("\n" in text for text in labels.args[1])
     drawn = set(dialog._actors)
     dialog.table.clearSelection()
     assert {call.args[0] for call in context.plotter.remove_actor.call_args_list} >= drawn
     assert dialog._actors == []
+
+
+def test_highlight_is_larger_than_the_drawn_atom(shown):
+    """The host draws atoms at 0.3 of the van der Waals radius."""
+    import sys
+
+    dialog, _ = shown
+    sphere = sys.modules["pyvista"].Sphere
+    sphere.reset_mock()
+    dialog.experiment.setCurrentText("HSQC")
+    dialog.table.selectRow(0)
+    radii = {round(call.kwargs["radius"], 3) for call in sphere.call_args_list}
+    table = Chem.GetPeriodicTable()
+    assert radii == {round(table.GetRvdw(s) * 0.42, 3) for s in "HC"}
+    assert min(radii) > table.GetRvdw("H") * 0.3 and max(radii) > table.GetRvdw("C") * 0.3
 
 
 def test_replaced_structure_removes_the_highlight(shown):

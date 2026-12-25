@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QVBoxLayout,
 )
+from rdkit import Chem
 
 from . import correlation, database
 
@@ -35,6 +36,10 @@ POSITIVE, NEGATIVE, SELECTED = "#1f5fa8", "#c0392b", "#f39c12"
 MARGIN_PPM = {"H": 0.5, "C": 8.0}
 CLICK_PIXELS = 14
 ACTOR = "nmr2d_"
+PTABLE = Chem.GetPeriodicTable()
+#: MoleditPy draws ball-and-stick atoms at 0.3 of the van der Waals radius; the
+#: highlight has to be larger to be seen around them.
+HIGHLIGHT_SCALE = 0.3 * 1.4
 
 LEGENDS = {
     "HSQC": "Blue: CH, CH3 · Red: CH2 (multiplicity-edited)",
@@ -327,17 +332,28 @@ class ResultDialog(QDialog):
             import pyvista as pv
 
             plotter = self._plotter = self.context.plotter
+            labels = {}
             for n, peak in enumerate(self._selected):
                 ends = []
                 for axis, color in (("f2_atoms", "red"), ("f1_atoms", "dodgerblue")):
                     points = [self._position(i) for i in peak[axis]]
                     ends.append(points)
                     for index, point in zip(peak[axis], points):
-                        self._add(pv.Sphere(radius=0.45, center=point), f"{axis}_{index}",
-                                  color=color, opacity=0.5)
+                        symbol = self.result["mol_with_h"].GetAtomWithIdx(index).GetSymbol()
+                        self._add(pv.Sphere(radius=PTABLE.GetRvdw(symbol) * HIGHLIGHT_SCALE,
+                                            center=point),
+                                  f"{axis}_{index}", color=color, opacity=0.5)
+                        ppm = peak[axis.replace("atoms", "ppm")]
+                        labels[index] = (point, f"{symbol}{index}" if ppm is None
+                                         else f"{symbol}{index}\n{ppm:.2f}")
                 a, b = min(((a, b) for a in ends[0] for b in ends[1]),
                            key=lambda pair: np.linalg.norm(pair[0] - pair[1]))
                 self._add(pv.Line(a, b), f"line_{n}", color=SELECTED, line_width=5)
+            plotter.add_point_labels(
+                [point for point, _ in labels.values()], [text for _, text in labels.values()],
+                name=ACTOR + "labels", font_size=12, bold=True, text_color="white",
+                point_size=0, shape=None, always_visible=True, reset_camera=False)
+            self._actors.append(ACTOR + "labels")
             plotter.render()
         except (RuntimeError, AttributeError, ValueError):
             LOG.exception("2D NMR: the 3D highlight failed")
