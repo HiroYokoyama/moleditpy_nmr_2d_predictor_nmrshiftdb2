@@ -37,6 +37,16 @@ def test_every_experiment_fills_table_and_spectrum(shown, name):
     assert left > right and bottom > top  # ppm runs right to left and downwards
 
 
+@pytest.mark.parametrize("name", correlation.EXPERIMENTS)
+def test_projections_have_a_visible_baseline(shown, name):
+    dialog, _ = shown
+    dialog.experiment.setCurrentText(name)
+    _, top, side = dialog.figure.axes
+    assert list(top.lines[0].get_ydata()) == [0, 0]
+    assert list(side.lines[0].get_xdata()) == [0, 0]
+    assert min(top.get_ylim()) < 0 and min(side.get_xlim()) < 0
+
+
 def test_filters_apply_to_table_and_spectrum(shown):
     dialog, _ = shown
     dialog.experiment.setCurrentText("NOESY")

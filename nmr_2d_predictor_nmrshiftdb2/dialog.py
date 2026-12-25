@@ -234,7 +234,11 @@ class ResultDialog(QDialog):
         x, y = self._shifts("H"), self._shifts(vertical)
         top.vlines(x, 0, 1, color="black", linewidth=1)
         side.hlines(y, 0, 1, color="black", linewidth=1)
-        side.invert_xaxis()
+        # Baselines, just inside the frame so that they are not clipped.
+        top.axhline(0, color="black", linewidth=1)
+        side.axvline(0, color="black", linewidth=1)
+        top.set_ylim(-0.05, 1.05)
+        side.set_xlim(1.05, -0.05)
         self._drawn = []
         if name in ("COSY", "NOESY"):
             ax.plot([-50, 50], [-50, 50], color="lightgrey", linewidth=0.8, zorder=1)
