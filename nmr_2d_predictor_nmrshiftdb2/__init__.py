@@ -18,14 +18,14 @@ from . import correlation, database
 from ._qt_callbacks import connect_queued
 
 PLUGIN_NAME = "NMR 2D Predictor (nmrshiftdb2)"
-PLUGIN_VERSION = "0.1.1"
+PLUGIN_VERSION = "0.1.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "Predict HSQC, HMBC, COSY and NOESY correlation peaks from the 3D structure, "
     "placed at nmrshiftdb2 reference shifts."
 )
 PLUGIN_CATEGORY = "Analysis"
-PLUGIN_TAGS = ["NMR", "2D NMR", "Analysis"]
+PLUGIN_TAGS = ["NMR", "Analysis"]
 PLUGIN_DEPENDENCIES = []
 PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=5.0.0, <6.0.0"
 PLUGIN_LICENSE = "GPL-3.0-only"
